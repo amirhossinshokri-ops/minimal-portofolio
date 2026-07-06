@@ -1,0 +1,769 @@
+@import "reset.css";
+@import "grid.css";
+@import "fonts.css";
+
+:root {
+    --text-color: #333333;
+    --shadow-color: rgba(19, 182, 255, 0.24);
+    --app-bg-color: #fff;
+    --section-bg-color: #fff;
+    --green:#0ABEAD;
+    --orange:#F57F17;
+}
+html{scroll-behavior: smooth;}
+/* =================
+   componnet
+================ */
+.btn{    font-family: "Poppins SemiBold";
+background-color: var(--green);
+border-radius: 5rem;
+display: block;
+width: 15rem;
+    box-shadow: 0 1.5rem 4rem rgba(11,190,173,40%);
+
+height: 5rem;
+text-align: center;
+line-height: 5rem;
+color: #fff;}
+
+/*  */
+
+.section_header{
+    text-align: center;
+}
+.section_header__title{
+ font-family: "Poppins Bold";
+font-size: 4.5rem;
+color: var(--green);
+margin: 0;
+}
+.section_header__title-sec{
+margin: 1rem auto 3rem auto;
+letter-spacing: .4rem;
+}
+
+.section_header__line{
+width: 25rem ;
+height: .2rem;
+background-color: var(--green);
+display: block;
+margin: 0rem auto 8rem auto;
+position: relative;
+
+}
+.section_header__line::before{
+
+    position: absolute;
+    content: " ";
+    width: 4rem;
+    height: 1rem;
+    background-color: var(--green);
+    border-radius: .5rem;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    margin:auto;
+}
+
+/* ==================
+  helper classes
+================== */
+.align-center{align-items: center;}
+.skew-reset{transform: skewY(6deg);}
+.h-full{height: 100%;}
+/*
+
+-- App
+
+*/
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: "Poppins";
+    font-size: 1.6rem;
+    line-height: 1.5;
+color: var(--text-color);
+padding-top: 14rem;
+
+}
+a{text-decoration: none;}
+/* ================
+   header
+================= */
+header{
+background-color: var(--section-bg-color);
+box-shadow: 0px 3px 59px rgba(4, 195, 255, 16%);
+z-index: 100;
+position: fixed;
+right: 0;
+left: 0;
+top: 0;
+
+
+}
+.nav{
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding:  2rem 0;
+}
+.logo{
+
+}
+.logo__img{
+    display: block;
+
+    font-size: 6rem;
+    color: var(--green);
+    font-family: "Poppins Black";
+}
+.menu{
+display: flex;
+z-index: 100;
+}
+.menu__item{
+margin-left: 4rem;
+transition: all 200ms ease-in;
+}
+.menu__item:first-child{margin-left: 0;}
+
+.menu__item__link{
+color: inherit;
+    font-family: "Poppins Medium";
+cursor: pointer;
+display: inline-block;
+transition: color 200ms ease-in;
+}
+.menu__item--modif{color: var(--green);}
+
+.menu__item__link:hover{color: var(--green);}
+
+.menu__item:hover{transform: scale(1.1); color: var(--green);}
+
+
+/* ============
+nav button
+============ */
+.nav__btn{
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 2rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--green);
+}
+.nav__btn__line{position: relative;
+transition: all 200ms ease-in-out;}
+
+
+
+
+.nav__btn__line,.nav__btn__line::after,.nav__btn__line::before{
+    background-color: var(--orange);
+content: " ";
+width: 4rem;
+height: .5rem;
+border-radius: 2rem;
+transition: all 200ms ease-in-out;
+}
+.nav__btn__line::before{
+        position: absolute;
+
+top: 10px;
+}
+.nav__btn__line::after{
+        position: absolute;
+
+top: -10px;
+}
+
+.nav__btn__line.active{background-color: transparent;}
+
+
+.nav__btn__line.active::after{transform: translateY(10px) rotate(-45deg);
+}
+.nav__btn__line.active::before{transform: translateY(-10px) rotate(45deg);
+}
+
+
+/* ==================
+       home
+================= */
+main{}
+
+.home{
+    background-image: url(../images/shapes/header-shape.svg) ;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    height: 78rem;
+margin-top: 6rem;}
+.home__content{
+
+}
+.home__name{
+font-size: 2.5rem;
+    font-family: "Poppins SemiBold";
+color: var(--green);
+}
+.home__name span{color: var(--orange);
+
+}
+
+.home__job{
+    font-family: "Poppins Bold";
+font-size: 5rem;
+color: var(--green);
+}
+.home__caption{
+margin: 2rem 0;
+
+font-size: 1.4rem;
+opacity: .7;
+}
+.home__links{
+display: flex ;
+gap: 3rem;
+}
+
+.home__link{
+}
+.home__link:last-child{background-color: var(--orange);
+    box-shadow: 0 1.5rem 4rem rgba(245,127,23,24%);
+}
+
+
+.home__banner{
+    width: 50rem;
+    height: 50rem;
+    border: 20px solid var(--section-bg-color);
+    border-radius: 100%;
+    overflow: hidden;
+    background-image: url(../images/h.jpg);
+    background-repeat: no-repeat;
+    background-position:center;
+    background-size: cover;
+    box-shadow: 0 0px 59px rgba(4, 195, 255, 16%);
+}
+.header_shape{
+    position: absolute;
+    width: 100%;
+    right: 0;
+    left: 0;
+bottom: 0;
+
+}
+
+
+/* ====================
+      about us
+=================== */
+
+.about-us{
+margin: 10rem  0;
+}
+
+.about{display: flex;
+    box-shadow: 0px 0px 59px rgba(96, 233, 255, 27%);
+    min-height: 62rem;
+    background-color: var(--section-bg-color);
+}
+
+.about-us__content{
+padding: 4rem ;
+flex-basis: 50%;
+
+}
+.about-us__banner{
+flex-basis: 50%;
+}
+.about-us__img{
+height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.about-us__content__title{
+    font-family: "Poppins SemiBold";
+font-size: 2.5rem;
+margin-bottom: 1rem;
+}
+.about-us__content__caption{
+margin-top: 0;
+margin-bottom: 7rem;
+max-width: 52rem;
+
+}
+
+.about-us__feat__title{
+    font-family: "Poppins SemiBold";
+font-size: 1.7rem;
+color: var(--green);
+margin-top: 0;
+    margin-bottom: 1rem;
+}
+.about-us__feat__lists{
+    margin-bottom: 3rem;
+    margin-left: 1rem;
+}
+
+
+
+.about-us__feat__item{
+position: relative;
+padding-left: 2.5rem;
+margin-bottom:.8rem ;
+}
+.about-us__feat__item::before{
+ content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: #F57F17;
+    border-radius: 100%;
+}
+
+
+.about-us__links{
+display: flex;
+gap: 3rem;
+    width: 100%;
+flex-wrap: wrap;
+}
+.about-us__link:last-child{
+
+background-color: var(--orange);
+}
+/* ======================
+     services
+==================== */
+
+.services{
+margin-bottom: 10rem;
+
+}
+
+.service{
+text-align: center;
+padding: 7rem 4rem;
+height: 100%;
+position: relative;
+z-index: 4;
+}
+.service__svg{
+width: 6.9rem;
+height: 6.5rem;
+margin: 0;
+}
+.service__title{
+font-size: 2.4rem;
+    font-family: "Poppins Bold";
+color: #FFFFFF;
+margin: 1.5rem 0;
+}
+.service__caption{
+    margin: 0;
+color: #FFFFFF;
+
+}
+.service__shape{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: -2;
+}
+
+/* ========================
+          resume
+======================= */
+
+.Resume{
+  margin-top: 10rem;
+  background-color: var(--section-bg-color);
+    box-shadow: 0px 0px 89px rgba(19, 182, 255, 27%);
+padding: 10rem 0;
+transform: skewY(-6deg);
+}
+.resume_list{
+background-color: var(--app-bg-color);
+box-shadow: 0px 0px 59px rgba(96, 233, 255, 27%);
+position: relative;
+z-index: 1;
+display: flex;
+flex-direction: column;
+justify-content: center;
+min-height: 40rem;
+    margin-right: 3rem;
+    flex-wrap: wrap;
+
+}
+.resume_list::before{
+position: absolute;
+content:" ";
+width: 4rem;
+background-color: var(--green);
+top:0;
+left: 0;
+bottom: 0;
+z-index: -1;
+}
+.resume_list__item{
+        margin-bottom: 2.5rem;
+display: flex;
+align-items: center;
+position: relative;
+padding: 1rem 0;
+cursor: pointer;
+}
+.resume_list__item:last-child{    margin-bottom: 0;
+}
+.resume_list__item::before{
+    position: absolute;
+content:" ";
+width: 5.4rem;
+max-width: 28rem;
+background-color: var(--green);
+top:0;
+border-radius: 3rem;
+left: 0;
+bottom: 0;
+z-index: -1;
+transition: all 200ms ease-in;
+
+}
+
+.resume_list__item--modif{color: #fff;
+}
+
+.resume_list__item--modif::before{
+
+width: 100%;
+}
+.resume_list__icon{
+width: 2.2rem;
+height: 2.2rem;
+margin: 0 .9rem;
+}
+.resume_list__title{
+font-size: 1.8rem;
+margin-left: 2rem;
+    font-family: "Poppins SemiBold";
+    transition: all 0.2s ease-in;
+
+}
+
+
+.resume__content{
+border-left: 2px solid var(--green);
+height: 0;
+opacity: 0;
+overflow: hidden;
+transition: opacity 250ms ease-in-out;
+    padding-left: 3rem;
+z-index: 1;
+}
+
+.show{
+height: auto;
+overflow: visible;
+/* padding: 1rem 0 1rem 4rem; */
+opacity: 1;
+}
+
+.resume__content__item{
+margin-bottom: 2rem;
+}
+.resume__content__head{
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 1rem;
+flex-wrap: wrap;
+}
+.resume__content__title::before{
+position: absolute;
+content:" ";
+width: 1.9rem;
+height: 1.9rem;
+background-color: var(--green);
+top:0;
+border-radius: 100%;
+left: -4rem;
+bottom: 0;
+z-index: -1;
+
+
+}
+.resume__content__title{
+color: #FF5823;
+font-size: 1.8rem;
+    font-family: "Poppins SemiBold";
+    position: relative;
+
+}
+.resume__content__date{
+color: #fff;
+background-color: #F57F17;
+box-shadow: 0px 3px 7px rgba(245, 127, 23, 24%);
+border-radius: 2rem;
+padding: .2rem 1.2rem;
+}
+.resume__content__subtitle{
+     font-family: "Poppins SemiBold";
+    font-size: 1.6rem;
+    margin: 1rem 0;
+}
+.resume__content__caption{
+margin-top: .5rem;
+
+}
+/* =================
+    portofolio
+================= */
+.portfolio{margin: 10rem 0;}
+
+.portfolio__head{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+.portfolio__item{
+padding: 1.3rem 4rem;
+border-radius: 3rem;
+transition: all 200ms ease-in;
+cursor: pointer;
+}
+.portfolio__item--modif{
+    background-color: var(--green);
+    color: #fff;
+}
+
+/* ================
+ portofolio-swiper
+=================== */
+.swiper {
+  width: 100%;
+  min-height: 41rem;
+}
+.swiper-slide{height: 40rem !important;}
+.swiper__img{height:100% !important;
+}
+
+.swiper-pagination{
+    position: static !important;
+margin-top: 1rem;}
+
+.swiper-pagination-bullet{
+width: 2rem !important;
+height: 2rem !important;
+border: 4px solid #BFBEBE !important;
+background-color: transparent !important;
+}
+.swiper-pagination-bullet-active{
+    border-color: var(--green) !important;
+}
+.swiper__img{
+    width: 100%;
+}
+.portofolio__content{
+    height: 0 ;
+    opacity: 0 ;
+    overflow: hidden;
+    transition: opacity 250ms ease-in-out ;
+
+}
+
+.portofolio__content--modif{
+      height: auto ;
+    opacity: 1 ;
+    ;
+}
+
+
+/* ===================
+     pricing
+=================== */
+.pricing{
+
+    margin-top: 10rem;
+      background-color: var(--section-bg-color);
+    box-shadow: 0px 0px 89px rgba(19, 182, 255, 27%);
+transform: skewY(-6deg);
+padding: 10rem 0;
+
+}
+.pricing__box{
+    box-shadow: 0px 0px 89px rgba(19, 182, 255, 27%);
+
+}
+.pricing__box__upper{
+color: #fff;
+padding: 3rem 0;
+background-color: #FF6331;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+.pricing__type{
+font-size: 3.5rem;
+    font-family: "Poppins SemiBold";
+
+}
+.pricing__price{
+
+font-size: 2.6rem;
+    font-family: "Poppins SemiBold";
+margin-bottom: .5rem;
+}
+.pricing__caption{
+
+
+}
+.pricing__box__lower{
+    
+    padding: 3rem 0;
+}
+.pricing__list{
+margin: auto;
+text-align: left;
+width: 17rem;
+}
+
+
+.pricing__item{
+margin-top: 2rem;
+
+}
+.pricing__item_icon{margin-right: 1rem;}
+.pricing__btn{
+margin: 3rem auto 0 auto
+}
+
+
+/* =============================
+        contact us
+============================ */
+
+
+.contactUs{
+   margin-top: 4rem;
+}
+.contactUs__wraper{
+background-image: url(../images/map.jpg);
+padding: 5rem 0;
+height: 78rem;
+
+}
+.contact__map{
+display: inline-block;
+width: 6rem;
+height: 6rem;
+background-color: var(--app-bg-color);
+border-radius: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+position: absolute;
+top: 40%;
+left: 20%;
+}
+.contact__icon{
+    width: 3rem;
+}
+.contact{
+background-color: var(--section-bg-color);
+max-width: 55rem;
+margin-left: auto;
+box-shadow: 0px 0px 89px rgba(19, 182, 255, 24%);
+padding: 4.5rem;
+}
+.contact__title{
+font-size: 3.4rem;
+color: var(--green);
+    font-family: "Poppins Bold";
+margin-bottom: 2rem;
+}
+.contact__form{
+display: flex;
+flex-direction: column;
+gap: 1.3rem;
+
+}
+.contact__inputs{
+background-color: var(--app-bg-color);
+box-shadow: 0px 0px 5rem rgba(96, 233, 255, 27%);
+outline: none;
+border: none;
+padding: 1.3rem 2rem;
+border-radius: 1rem;
+color: var(--text-color);
+}
+.contact__inputs::placeholder{color: inherit}
+.contact__textarea{
+
+resize: vertical;
+min-height: 7rem;
+max-height: 19rem;
+}
+.contact__textarea::placeholder{    font-family: "Poppins" ;color:inherit;
+}
+.contact__btn{
+background-color: var(--green);
+color: #fff;
+margin-top: 1rem;
+cursor: pointer;
+border-radius: 3rem;
+}
+
+
+
+/* =====================
+    footer
+==================== */
+.footer{
+margin: 3rem 0;
+
+}
+.footer__wraper{
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.footer__caption{
+
+    font-family: "Poppins SemiBold";
+letter-spacing: .5rem;
+}
+.footer__links{
+display: flex;
+align-items: center;
+gap: .8rem;
+}
+.footer__link:hover{background-color: #0ABEAD;
+transition: color 200ms ease-in;}
+.footer__link{
+width: 5rem;
+height: 5rem;
+background-color: var(--text-color);
+border-radius: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.footer__link svg{
+width: 3rem;
+height: 3rem;
+fill: var(--app-bg-color)
+}
+

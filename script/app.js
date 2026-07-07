@@ -4,12 +4,12 @@ const menu=document.querySelector ('.menu')
 const header_cover=document.querySelector ('.cover')
 const resume_list_items=document.querySelectorAll('.resume_list__item')
 const portfolio_items=document.querySelectorAll('.portfolio__item')
-const menuItems=document.querySelectorAll('.menu__item')
-const sections = document.querySelectorAll("main > section");
-let ElementId=null;
+const menuItem=document.querySelectorAll(".menu__item")
+const sections=document.querySelectorAll(" main > section")
+let ElementId,SectionId,target=null;
 
 
-
+// hambergur menu
 
 btn.addEventListener('click',closebtn)
 
@@ -21,10 +21,13 @@ function closebtn(){
 
 }
 
+// random function
 function rmClass(activeClass){
 document.querySelector(`.${activeClass}`).classList.remove(activeClass)
 }
 
+
+// event listeners adding classes
 
 navigation_transition_tab(resume_list_items,"resume_list__item--modif","show")
 navigation_transition_tab(portfolio_items,"portfolio__item--modif","portofolio__content--modif")
@@ -49,50 +52,90 @@ document.getElementById(ElementId).classList.add(contentActiveClass)
 
 }
 
+// nav bar action
 
-// // Intersection Observer
-const observer = new IntersectionObserver(observerHandler, {rootMargin:"-50% 0px -50% 0px"});
-function observerHandler(allSections) {
-    allSections.map(section => {
-      
-      let sectionClassName = section.target.className;
-      
-      let sectionMenuItem = document.querySelector(`.menu__item[data-section=${sectionClassName}]`);
+   
 
-        if (section.isIntersecting) {
-            sectionMenuItem.classList.add("menu__item--modif");
-        } else {
-            sectionMenuItem.classList.remove("menu__item--modif");
-        }
-    })
+
+
+menuItem.forEach((item)=>{ 
+
+item.addEventListener("click",(e)=>{
+    e.preventDefault()
+rmClass("menu__item--modif")
+item.classList.add("menu__item--modif")
+SectionId=item.dataset.section
+
+target=document.querySelector(`.${SectionId}`).offsetTop
+
+window.scrollTo({
+    top:target-130,
+behavior:"smooth"
+
+}
+)
+
+})
+
+
+
+
+
+})
+
+
+
+
+// IntersectionObserver
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach((entrie)=>{
+if(entrie.isIntersecting){
+     document.querySelector(`.menu__item[data-section=${entrie.target.className}]` ).classList.add("menu__item--modif");      
+    
+
+    
+}else{
+     document.querySelector(`.menu__item[data-section=${entrie.target.className}]` ).classList.remove("menu__item--modif");      
+
 }
 
-// loop
- 
-sections.forEach(section => {
-    observer.observe(section);
 })
 
 
+}, {threshold:.25});
 
 
-menuItems.forEach(item => {
-    item.addEventListener("click", function (e) {
-        e.preventDefault();
-closebtn()        
-        rmClass('menu__item--modif');
-        item.classList.add("menu__item--modif");
+sections.forEach((section)=>{
 
-        let sectionClass = item.getAttribute("data-section");
-        let sectionOffsetTop = document.querySelector(`.${sectionClass}`).offsetTop;
-
-        window.scrollTo({
-            top: sectionOffsetTop - 130,
-            behavior: "smooth"
-        });
-    })
+    observer.observe(section)
 })
 
+// slider
 
 
+const swiper = new Swiper('.swiper', {
+  slidesPerView: 1,
+  spaceBetween: 10,
 
+   autoplay: {
+    delay: 5500,
+  },
+    pagination: {
+    el: '.swiper-pagination',
+  },
+
+  breakpoints:{
+
+    
+768: {
+      slidesPerView: 2,
+      spaceBetween: 20,
+    },
+    992: {
+      slidesPerView: 3,
+      spaceBetween: 40,
+    },
+   
+  }
+
+})

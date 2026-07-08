@@ -8,7 +8,7 @@ const menuItem=document.querySelectorAll(".menu__item")
 const sections=document.querySelectorAll(" main > section")
 const darkmode__btn=document.querySelector(".darkmode__btn")
 const custom_scrollBar=document.querySelector(".custom_scrollBar")
-let ElementId,SectionId,target=null;
+let ElementId,SectionId,target,docheight,browserHeight,percentage=null;
 
 
 // hambergur menu
@@ -164,9 +164,9 @@ const swiper = new Swiper('.swiper', {
 
 // scrollbar
 window.addEventListener('scroll',()=>{
-let docheight=document.body.clientHeight
-let browserHeight=window.innerHeight
-let percentage= Math.floor((window.scrollY/(docheight-browserHeight))*100)
+ docheight=document.body.clientHeight
+ browserHeight=window.innerHeight
+ percentage= Math.floor((window.scrollY/(docheight-browserHeight))*100)
 custom_scrollBar.style.width=percentage+"%"
 
 })

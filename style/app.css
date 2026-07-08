@@ -517,7 +517,15 @@ line-height: 5rem;
 color: #fff;}
 
 /*  */
-
+.custom_scrollBar{
+    height: 3px ;
+    position: fixed;
+    background-color: #0ABEAD;
+    top: 0;
+    z-index: 1000;
+    border-radius: 10rem;
+    transition: all 100ms ease-out;
+}
 .section_header{
     text-align: center;
 }
